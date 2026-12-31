@@ -18,31 +18,33 @@ export function Cta() {
             </p>
 
             <h2 className="mt-6 text-3xl leading-[1.1] font-extrabold tracking-[-0.03em] text-balance sm:text-4xl lg:text-[2.75rem]">
-              Pronto para construir o seu próximo capítulo no Brasil?
+              Pronto para conectar talento plural e resultado real?
             </h2>
 
             <p className="mx-auto mt-5 max-w-lg text-lg leading-relaxed text-paper/70">
-              Crie seu perfil profissional em poucos minutos ou cadastre sua
-              empresa e comece a gerar impacto mensurável ainda este mês.
+              Para talentos: crie seu perfil gratuitamente na plataforma, com
+              suporte em 5 idiomas. Para empresas: inscreva-se no piloto
+              gratuito, receba o Relatório ESG do ciclo e agende sua consultoria
+              em mediação intercultural.
             </p>
 
             <div className="mt-9 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
               <Link href="/cadastro/migrante" className="btn btn-esg">
-                Sou migrante · criar perfil
+                Sou talento · criar perfil
                 <ArrowRight className="size-4" aria-hidden />
               </Link>
               <Link
                 href="/cadastro/empresa"
                 className="btn border border-paper/25 bg-paper/5 text-paper hover:border-paper/60 hover:bg-paper/10"
               >
-                Sou empresa ESG
+                Sou empresa · piloto gratuito
                 <ArrowRight className="size-4" aria-hidden />
               </Link>
             </div>
 
             <p className="mt-6 text-sm font-semibold text-paper/55">
-              Sem custo para migrantes · Leva cerca de 3 minutos · Suporte em
-              5 idiomas
+              Cadastro gratuito e multilíngue · Piloto gratuito para empresas ·
+              Relatório ESG do piloto · Consultoria em mediação intercultural
             </p>
           </div>
         </div>

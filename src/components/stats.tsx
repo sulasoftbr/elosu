@@ -1,8 +1,8 @@
 const stats = [
-  { value: "1.2M+", label: "Migrantes no Brasil" },
-  { value: "68%", label: "Mulheres em busca de trabalho formal" },
+  { value: "1.2M+", label: "Talentos com vivência migratória no Brasil" },
   { value: "+40", label: "Nacionalidades no RS" },
-  { value: "R$ 99", label: "Plano piloto / mês" },
+  { value: "5", label: "Idiomas de suporte (PT, ES, EN, FR, crioulo)" },
+  { value: "Gratuito", label: "Piloto para empresas pioneiras" },
 ];
 
 export function Stats() {

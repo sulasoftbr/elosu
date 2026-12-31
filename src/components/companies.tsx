@@ -1,155 +1,83 @@
 import Link from "next/link";
-import { ArrowRight, BadgeCheck, Check, TrendingUp } from "lucide-react";
+import { ArrowRight, Building2, Check } from "lucide-react";
 
 const benefits = [
+  "Curadoria de currículos feita pela equipe ELOSU",
+  "Consultoria em mediação intercultural para integrar equipes e reduzir conflitos",
   "Score de compatibilidade vaga × candidato",
-  "Dashboard com métricas de impacto social",
-  "Selo Empresa Parceira ESG verificável",
-  "Publicação ilimitada de vagas no plano piloto",
+  "Relatório ESG do piloto com métricas de contratação, retenção e diversidade",
+  "Publicação ilimitada de vagas durante o piloto",
 ];
 
-const bars = [
-  { month: "Abr", value: 38 },
-  { month: "Mai", value: 54 },
-  { month: "Jun", value: 47 },
-  { month: "Jul", value: 72 },
-  { month: "Ago", value: 66 },
-  { month: "Set", value: 92 },
+const pilot = [
+  "Acesso ao banco de talentos curado pela ELOSU",
+  "1 sessão de consultoria em mediação intercultural inclusa",
+  "Relatório ESG do piloto com métricas de contratação, retenção e diversidade",
+  "Publicação ilimitada de vagas durante o piloto",
 ];
 
-const metrics = [
-  { value: "148", label: "Candidatos pré-qualificados" },
-  { value: "12", label: "Vagas ativas" },
-  { value: "91%", label: "Score médio" },
-];
+function Lista({ itens }: { itens: string[] }) {
+  return (
+    <ul className="mt-8 grid gap-3.5">
+      {itens.map((item) => (
+        <li key={item} className="flex items-start gap-3">
+          <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-esg-soft text-esg-text">
+            <Check className="size-3.5" strokeWidth={3} aria-hidden />
+          </span>
+          <span className="text-[15px] leading-snug font-semibold">{item}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 export function Companies() {
   return (
     <section id="empresas" className="scroll-mt-24 py-20 md:py-28">
-      <div className="container-page grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
+      <div className="container-page grid items-start gap-14 lg:grid-cols-2 lg:gap-20">
         <div>
           <p className="eyebrow">
-            <BadgeCheck className="size-4 text-esg-strong" aria-hidden />
-            Empresa Parceira ESG
+            <Building2 className="size-4 text-esg-strong" aria-hidden />
+            Para empresas com agenda ESG real
           </p>
           <h2 className="mt-5 text-3xl leading-[1.1] font-extrabold tracking-[-0.03em] text-balance sm:text-4xl lg:text-[2.6rem]">
-            Para empresas com agenda ESG real
+            Para empresas que querem resultado, não só relatório.
           </h2>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-foreground-soft">
-            Acesse talentos diversos, gere indicadores mensuráveis de inclusão e
-            fortaleça sua governança social com candidatos pré-qualificados.
+            Acesse talentos plurais, reduza turnover e gere indicadores ESG reais
+            com curadoria e acompanhamento humano.
           </p>
-
-          <ul className="mt-8 grid gap-3.5">
-            {benefits.map((benefit) => (
-              <li key={benefit} className="flex items-start gap-3">
-                <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-esg-soft text-esg-text">
-                  <Check className="size-3.5" strokeWidth={3} aria-hidden />
-                </span>
-                <span className="text-[15px] leading-snug font-semibold">
-                  {benefit}
-                </span>
-              </li>
-            ))}
-          </ul>
-
-          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-            <Link href="/cadastro/empresa" className="btn btn-primary">
-              Cadastrar empresa
-              <ArrowRight className="size-4" aria-hidden />
-            </Link>
-            <a href="#plano" className="btn btn-secondary">
-              Ver plano piloto
-            </a>
-          </div>
+          <Lista itens={benefits} />
         </div>
 
-        <div className="relative">
-          <div
-            aria-hidden
-            className="absolute -top-6 -right-4 size-40 rounded-full bg-esg-soft blur-2xl"
-          />
-
-          <div className="card relative overflow-hidden p-6 shadow-lift sm:p-7">
-            <div className="flex items-center justify-between gap-3">
-              <div>
-                <p className="text-xs font-bold tracking-[0.1em] text-foreground-soft uppercase">
-                  Dashboard de impacto
-                </p>
-                <p className="mt-1 text-lg font-extrabold tracking-tight">
-                  Empresa piloto · RS
-                </p>
-              </div>
-              <span className="rounded-full bg-surface px-3 py-1.5 text-xs font-bold text-foreground-soft">
-                2026
-              </span>
-            </div>
-
-            <div className="mt-6 flex items-end gap-4 rounded-2xl bg-ink p-5 text-paper">
-              <div>
-                <p className="text-4xl font-extrabold tracking-[-0.04em] text-esg">
-                  60%
-                </p>
-                <p className="mt-1 text-xs font-semibold text-paper/70">
-                  menos tempo de triagem
-                </p>
-              </div>
-              <span className="ml-auto inline-flex items-center gap-1.5 rounded-full bg-paper/10 px-2.5 py-1.5 text-xs font-bold text-esg">
-                <TrendingUp className="size-3.5" aria-hidden />
-                +18%
-              </span>
-            </div>
-
-            <div className="mt-6">
-              <div className="flex items-end gap-2.5" aria-hidden>
-                {bars.map((bar) => (
-                  <div key={bar.month} className="flex-1 text-center">
-                    <div className="flex h-28 items-end">
-                      <div
-                        className={`w-full rounded-t-lg transition-all ${
-                          bar.value === 92
-                            ? "bg-esg-strong"
-                            : "bg-surface-2"
-                        }`}
-                        style={{ height: `${bar.value}%` }}
-                      />
-                    </div>
-                    <span className="mt-2 block text-[11px] font-bold text-foreground-soft">
-                      {bar.month}
-                    </span>
-                  </div>
-                ))}
-              </div>
-              <p className="sr-only">
-                Gráfico de contratações mensais com crescimento até setembro.
-              </p>
-            </div>
-
-            <dl className="mt-6 grid grid-cols-3 gap-3 border-t border-line pt-5">
-              {metrics.map((metric) => (
-                <div key={metric.label}>
-                  <dt className="text-[11px] leading-tight font-semibold text-foreground-soft">
-                    {metric.label}
-                  </dt>
-                  <dd className="text-2xl font-extrabold tracking-[-0.03em]">
-                    {metric.value}
-                  </dd>
-                </div>
-              ))}
-            </dl>
+        <div id="plano" className="card scroll-mt-28 p-7 shadow-lift sm:p-8">
+          <h3 className="text-2xl font-extrabold tracking-[-0.02em]">
+            Piloto gratuito para empresas pioneiras
+          </h3>
+          <p className="mt-4 text-[15px] leading-relaxed text-foreground-soft">
+            Convidamos empresas a participar do piloto sem custo por tempo
+            limitado. Em troca, pedimos feedback real e a possibilidade de
+            contratação da consultoria em mediação intercultural ao final do
+            período.
+          </p>
+          <Lista itens={pilot} />
+          <p className="mt-6 text-xs font-semibold text-foreground-soft">
+            Sem cartão de crédito · Onboarding assistido · Cancela quando quiser
+          </p>
+          <div className="mt-6 grid gap-3">
+            <Link href="/cadastro/empresa" className="btn btn-primary">
+              Inscrever minha empresa no piloto gratuito
+              <ArrowRight className="size-4" aria-hidden />
+            </Link>
+            {/* shortcut: leva ao cadastro; trocar pelo link de agenda/WhatsApp quando existir */}
+            <Link href="/cadastro/empresa" className="btn btn-secondary">
+              Agendar consultoria de mediação intercultural
+            </Link>
           </div>
-
-          <div className="absolute -bottom-6 -left-3 hidden items-center gap-3 rounded-2xl border border-line bg-paper px-4 py-3 shadow-pop sm:flex">
-            <span className="grid size-9 place-items-center rounded-xl bg-esg text-ink">
-              <BadgeCheck className="size-5" strokeWidth={2.4} aria-hidden />
-            </span>
-            <div>
-              <p className="text-[11px] font-bold tracking-wide text-foreground-soft uppercase">
-                Selo verificado
-              </p>
-              <p className="text-sm font-extrabold">Empresa Parceira ESG</p>
-            </div>
-          </div>
+          <p className="mt-5 text-sm leading-relaxed text-foreground-soft">
+            O Relatório ESG é entregue ao final do ciclo do piloto, com dados
+            reais das contratações e da retenção.
+          </p>
         </div>
       </div>
     </section>

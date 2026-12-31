@@ -4,23 +4,23 @@ const steps = [
   {
     number: "01",
     icon: UserRoundPlus,
-    title: "Cadastro acolhedor",
+    title: "Cadastro multilíngue no ELOSU",
     description:
-      "O migrante cria seu perfil profissional em poucos minutos, com upload de currículo e suporte multilíngue.",
+      "O talento acessa o link de cadastro — inclusive por meio dos nossos parceiros institucionais — e cria seu perfil em poucos minutos, com suporte em português, espanhol, inglês, francês e crioulo haitiano.",
   },
   {
     number: "02",
     icon: ScanSearch,
-    title: "Matching inteligente",
+    title: "Curadoria e matching inteligente",
     description:
-      "Nosso algoritmo cruza competências, idiomas, experiência e perfil cultural com vagas ativas.",
+      "Nossa equipe faz a curadoria de currículos e o algoritmo cruza competências, idiomas, experiência e perfil cultural com vagas ativas. Não é só banco de dados: é curadoria humana com apoio de IA.",
   },
   {
     number: "03",
     icon: Building2,
-    title: "Empresa ESG conecta",
+    title: "Empresa contrata com acompanhamento",
     description:
-      "Empresas piloto recebem candidatos pré-qualificados e indicadores reais de impacto social.",
+      "Empresas piloto recebem candidatos pré-qualificados, Relatório ESG do piloto e consultoria em mediação intercultural para integrar equipes e aumentar retenção.",
   },
 ];
 
@@ -31,7 +31,7 @@ export function HowItWorks() {
         <div className="max-w-2xl">
           <p className="eyebrow">Como funciona</p>
           <h2 className="mt-5 text-3xl leading-[1.1] font-extrabold tracking-[-0.03em] text-balance sm:text-4xl lg:text-[2.6rem]">
-            Três passos simples para conectar talento e oportunidade
+            Três passos para conectar talento plural e resultado real
           </h2>
         </div>
 

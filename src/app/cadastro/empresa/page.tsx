@@ -9,7 +9,7 @@ import { EmpresaForm } from "@/components/empresa-form";
 export const metadata: Metadata = {
   title: "Cadastro de empresa",
   description:
-    "Cadastre sua empresa no Elosu e acesse candidatos pré-qualificados com indicadores de impacto social e ESG.",
+    "Cadastre sua empresa no Elosu e acesse candidatos pré-qualificados no piloto gratuito do Elosu.",
 };
 
 export default function CadastroEmpresaPage() {
@@ -34,13 +34,12 @@ export default function CadastroEmpresaPage() {
             </p>
 
             <h1 className="mt-5 text-3xl leading-[1.12] font-extrabold tracking-[-0.03em] text-balance sm:text-4xl">
-              Cadastre sua empresa ESG
+              Cadastre sua empresa
             </h1>
 
             <p className="mt-4 text-base leading-relaxed text-foreground-soft">
-              Acesse talentos diversos, acompanhe indicadores reais de inclusão
-              produtiva e fortaleça sua agenda ESG — com plano piloto acessível
-              e sem fidelidade.
+              Acesse talentos plurais com curadoria humana e receba o Relatório
+              ESG do piloto — gratuito para empresas pioneiras.
             </p>
 
             <hr className="my-8 border-line" />

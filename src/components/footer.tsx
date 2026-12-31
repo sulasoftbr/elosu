@@ -7,7 +7,7 @@ const columns = [
     links: [
       { label: "Como funciona", href: "/#como-funciona" },
       { label: "Sou Empresa", href: "/#empresas" },
-      { label: "Plano Piloto", href: "/#plano" },
+      { label: "Piloto gratuito", href: "/#plano" },
       { label: "Entrar", href: "/entrar" },
     ],
   },
@@ -15,15 +15,14 @@ const columns = [
     title: "Impacto",
     links: [
       { label: "ESG & Diversidade", href: "/#empresas" },
-      { label: "Mulheres Migrantes", href: "/#mulheres" },
       { label: "Inclusão Produtiva", href: "/#como-funciona" },
-      { label: "Histórias reais", href: "/#historias" },
+      { label: "O que esperamos", href: "/#expectativas" },
     ],
   },
   {
     title: "Cadastro",
     links: [
-      { label: "Sou Migrante", href: "/cadastro/migrante" },
+      { label: "Sou Talento", href: "/cadastro/migrante" },
       { label: "Sou Empresa", href: "/cadastro/empresa" },
     ],
   },
@@ -39,12 +38,11 @@ export function Footer() {
               <Logo />
             </Link>
             <p className="mt-4 text-sm leading-relaxed text-foreground-soft">
-              SocialTech brasileira conectando talentos migrantes a
-              oportunidades de trabalho com empresas comprometidas com ESG,
-              diversidade e inclusão produtiva no Rio Grande do Sul.
+              Empresa de tecnologia e consultoria que conecta talentos plurais a
+              empresas no Rio Grande do Sul.
             </p>
             <p className="mt-5 inline-flex items-center gap-2 rounded-full bg-esg-soft px-3 py-1.5 text-xs font-extrabold text-esg-text">
-              Validação 2026
+              Edição 2026
             </p>
           </div>
 
@@ -69,12 +67,20 @@ export function Footer() {
           ))}
         </div>
 
-        <div className="mt-12 flex flex-col gap-3 border-t border-line pt-6 text-sm sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-10 flex flex-wrap items-center gap-x-4 gap-y-2">
+          <p className="text-xs font-bold tracking-[0.12em] text-foreground-soft uppercase">
+            Parceiros institucionais
+          </p>
+          {/* shortcut: nome em texto; trocar pelo logo quando o arquivo chegar */}
+          <p className="text-sm font-extrabold text-ink">Casa do Migrante</p>
+        </div>
+
+        <div className="mt-6 flex flex-col gap-3 border-t border-line pt-6 text-sm sm:flex-row sm:items-center sm:justify-between">
           <p className="font-semibold text-foreground-soft">
             © 2026 Elosu · Porto Alegre, RS — Brasil
           </p>
           <p className="font-semibold text-foreground-soft">
-            Tecnologia humanizada · Impacto social · Governança ESG
+            Tecnologia · Consultoria · Indicadores ESG
           </p>
         </div>
       </div>

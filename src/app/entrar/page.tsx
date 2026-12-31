@@ -9,7 +9,7 @@ import { LoginForm } from "@/components/login-form";
 export const metadata: Metadata = {
   title: "Entrar",
   description:
-    "Acesse sua conta no Elosu — área do migrante e painel da empresa.",
+    "Acesse sua conta no Elosu — área do talento e painel da empresa.",
 };
 
 export default function EntrarPage() {
@@ -38,7 +38,7 @@ export default function EntrarPage() {
             </h1>
 
             <p className="mt-3 text-sm leading-relaxed text-foreground-soft">
-              Acesse como migrante ou empresa. Ainda não tem conta?{" "}
+              Acesse como talento ou empresa. Ainda não tem conta?{" "}
               <Link
                 href="/cadastro/migrante"
                 className="font-semibold text-esg-text underline"

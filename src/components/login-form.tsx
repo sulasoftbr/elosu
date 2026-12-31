@@ -63,7 +63,7 @@ export function LoginForm() {
           }
           className={`mt-2 ${inputClass}`}
         >
-          <option value="migrante">Migrante</option>
+          <option value="migrante">Talento</option>
           <option value="empresa">Empresa</option>
         </select>
       </div>

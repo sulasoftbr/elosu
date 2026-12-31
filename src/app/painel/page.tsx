@@ -130,7 +130,7 @@ export default function PainelPage() {
                     ) : (
                       <UserRound className="size-3.5" aria-hidden />
                     )}
-                    {ehEmpresa ? "Empresa" : "Migrante"}
+                    {ehEmpresa ? "Empresa" : "Talento"}
                   </span>
                   <h1 className="mt-2 text-2xl font-extrabold tracking-[-0.03em] sm:text-3xl">
                     {usuario.nome}

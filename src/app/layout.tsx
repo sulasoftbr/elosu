@@ -8,35 +8,34 @@ const figtree = Figtree({
   display: "swap",
 });
 
+const description =
+  "Empresa de tecnologia e consultoria que conecta talentos com vivência migratória a empresas no Rio Grande do Sul.";
+
 export const metadata: Metadata = {
   title: {
-    default: "Elosu — Conectando talentos migrantes a oportunidades",
+    default: "Elosu — Talentos plurais, resultado real",
     template: "%s · Elosu",
   },
-  description:
-    "Plataforma SocialTech que conecta migrantes a empresas com agenda ESG e diversidade no Rio Grande do Sul, com foco prioritário em mulheres migrantes.",
+  description,
   keywords: [
-    "inclusão produtiva",
-    "migrantes",
+    "talentos plurais",
+    "recrutamento",
+    "mediação intercultural",
     "ESG",
     "diversidade",
-    "empregabilidade",
     "Rio Grande do Sul",
-    "SocialTech",
   ],
   openGraph: {
     type: "website",
     locale: "pt_BR",
     siteName: "Elosu",
-    title: "Elosu — Inclusão produtiva de migrantes",
-    description:
-      "Conectando talentos migrantes a oportunidades de trabalho. Empresas piloto com assinatura acessível para validação ESG.",
+    title: "Elosu — Talentos plurais, resultado real",
+    description,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Elosu — SocialTech de inclusão produtiva de migrantes",
-    description:
-      "Plataforma SocialTech que conecta migrantes a empresas ESG no Rio Grande do Sul, com foco prioritário em mulheres migrantes.",
+    title: "Elosu — Talentos plurais, resultado real",
+    description,
   },
 };
 

@@ -3,9 +3,7 @@ import { Hero } from "@/components/hero";
 import { Stats } from "@/components/stats";
 import { HowItWorks } from "@/components/how-it-works";
 import { Companies } from "@/components/companies";
-import { PilotPlan } from "@/components/pilot-plan";
-import { Women } from "@/components/women";
-import { Testimonials } from "@/components/testimonials";
+import { Expectations } from "@/components/expectations";
 import { Cta } from "@/components/cta";
 import { Footer } from "@/components/footer";
 
@@ -18,9 +16,7 @@ export default function Home() {
         <Stats />
         <HowItWorks />
         <Companies />
-        <PilotPlan />
-        <Women />
-        <Testimonials />
+        <Expectations />
         <Cta />
       </main>
       <Footer />

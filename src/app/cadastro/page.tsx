@@ -8,13 +8,13 @@ import { Footer } from "@/components/footer";
 export const metadata: Metadata = {
   title: "Cadastro",
   description:
-    "Crie sua conta no Elosu como migrante ou como empresa e comece a conectar talentos a oportunidades.",
+    "Crie sua conta no Elosu como talento ou como empresa e comece a conectar talentos a oportunidades.",
 };
 
 const opcoes = [
   {
     tipo: "migrante" as const,
-    titulo: "Sou migrante",
+    titulo: "Sou talento",
     descricao:
       "Monte seu perfil profissional, envie seu currículo e receba vagas compatíveis com sua experiência. É gratuito.",
     href: "/cadastro/migrante",
@@ -24,7 +24,7 @@ const opcoes = [
     tipo: "empresa" as const,
     titulo: "Sou empresa",
     descricao:
-      "Acesse talentos pré-qualificados, publique vagas e acompanhe indicadores de impacto ESG no seu painel.",
+      "Acesse talentos pré-qualificados, publique vagas e receba o Relatório ESG do piloto.",
     href: "/cadastro/empresa",
     Icone: Building2,
   },

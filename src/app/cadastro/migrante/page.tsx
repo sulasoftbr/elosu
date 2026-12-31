@@ -7,7 +7,7 @@ import { Footer } from "@/components/footer";
 import { MigrantForm } from "@/components/migrant-form";
 
 export const metadata: Metadata = {
-  title: "Cadastro de migrante",
+  title: "Cadastro de talento",
   description:
     "Crie seu perfil profissional no Elosu em poucos minutos, com suporte multilíngue e upload de currículo.",
 };
@@ -30,7 +30,7 @@ export default function CadastroMigrantePage() {
           <div className="card mt-8 p-8 shadow-lift sm:p-10">
             <p className="eyebrow">
               <Clock3 className="size-4 text-esg-strong" aria-hidden />
-              Cadastro · Sou migrante
+              Cadastro · Sou talento
             </p>
 
             <h1 className="mt-5 text-3xl leading-[1.12] font-extrabold tracking-[-0.03em] text-balance sm:text-4xl">

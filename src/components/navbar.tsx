@@ -6,11 +6,11 @@ import { ArrowRight, Menu, X } from "lucide-react";
 import { Logo } from "./logo";
 
 const links = [
-  { label: "Início", href: "#inicio" },
-  { label: "Como funciona", href: "#como-funciona" },
-  { label: "Sou Empresa", href: "#empresas" },
-  { label: "Plano Piloto", href: "#plano" },
-  { label: "Histórias", href: "#historias" },
+  { label: "Início", href: "/#inicio" },
+  { label: "Como funciona", href: "/#como-funciona" },
+  { label: "Sou Empresa", href: "/#empresas" },
+  { label: "Piloto gratuito", href: "/#plano" },
+  { label: "O que esperamos", href: "/#expectativas" },
 ];
 
 export function Navbar() {
