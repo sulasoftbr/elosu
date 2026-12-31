@@ -6,10 +6,7 @@ import { useRouter } from "next/navigation";
 import { Send } from "lucide-react";
 import type { PerfilUsuario } from "@/lib/perfil";
 
-const inputClass =
-  "w-full rounded-xl border border-line bg-paper px-4 py-3 text-sm text-ink placeholder:text-foreground-soft/60 transition-colors focus:border-esg-strong focus:outline-none";
-
-const labelClass = "block text-sm font-semibold text-ink";
+const labelClass = "block text-[15px] font-semibold text-ink";
 
 export function EmpresaForm() {
   const router = useRouter();
@@ -69,7 +66,7 @@ export function EmpresaForm() {
             required
             autoComplete="organization"
             placeholder="Ex.: Tech Sul Ltda."
-            className={`mt-2 ${inputClass}`}
+            className="campo"
           />
         </div>
 
@@ -82,7 +79,7 @@ export function EmpresaForm() {
             name="cnpj"
             type="text"
             placeholder="00.000.000/0000-00"
-            className={`mt-2 ${inputClass}`}
+            className="campo"
           />
         </div>
 
@@ -97,7 +94,7 @@ export function EmpresaForm() {
             required
             autoComplete="email"
             placeholder="contato@empresa.com"
-            className={`mt-2 ${inputClass}`}
+            className="campo"
           />
         </div>
 
@@ -112,7 +109,7 @@ export function EmpresaForm() {
             required
             autoComplete="name"
             placeholder="Ex.: Ana Costa"
-            className={`mt-2 ${inputClass}`}
+            className="campo"
           />
         </div>
 
@@ -127,7 +124,7 @@ export function EmpresaForm() {
             required
             autoComplete="tel"
             placeholder="(51) 3000-0000"
-            className={`mt-2 ${inputClass}`}
+            className="campo"
           />
         </div>
 
@@ -142,7 +139,7 @@ export function EmpresaForm() {
             required
             autoComplete="address-level2"
             placeholder="Ex.: Porto Alegre — RS"
-            className={`mt-2 ${inputClass}`}
+            className="campo"
           />
         </div>
 
@@ -158,7 +155,7 @@ export function EmpresaForm() {
             minLength={6}
             autoComplete="new-password"
             placeholder="Mínimo de 6 caracteres"
-            className={`mt-2 ${inputClass}`}
+            className="campo"
           />
         </div>
       </fieldset>
@@ -166,7 +163,7 @@ export function EmpresaForm() {
       {erro && (
         <p
           role="alert"
-          className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700"
+          className="rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-[15px] font-semibold text-red-700"
         >
           {erro}
         </p>

@@ -27,10 +27,10 @@ export function Navbar() {
   return (
     <header className="fixed inset-x-0 top-0 z-50">
       <div
-        className={`transition-all duration-300 ${
+        className={`border-b bg-paper transition-colors ${
           scrolled || open
-            ? "border-b border-line bg-paper/85 shadow-[0_10px_30px_-24px_rgb(11_18_14_/_0.6)] backdrop-blur-xl"
-            : "border-b border-transparent bg-transparent"
+            ? "border-line"
+            : "border-transparent"
         }`}
       >
         <nav
@@ -46,7 +46,7 @@ export function Navbar() {
               <li key={link.href}>
                 <a
                   href={link.href}
-                  className="rounded-full px-3.5 py-2 text-sm font-semibold text-foreground-soft transition-colors hover:bg-surface hover:text-ink"
+                  className="rounded-full px-3.5 py-2 text-[15px] font-medium text-foreground-soft transition-colors hover:bg-surface hover:text-ink"
                 >
                   {link.label}
                 </a>
@@ -57,11 +57,11 @@ export function Navbar() {
           <div className="hidden items-center gap-2 lg:flex">
             <Link
               href="/entrar"
-              className="rounded-full px-4 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-surface"
+              className="rounded-full px-4 py-2.5 text-[15px] font-semibold text-ink transition-colors hover:bg-surface"
             >
               Entrar
             </Link>
-            <Link href="/cadastro" className="btn btn-primary !py-2.5 !text-sm">
+            <Link href="/cadastro" className="btn btn-primary !min-h-11 !px-5 !py-2 !text-[15px]">
               Cadastrar
               <ArrowRight className="size-4" aria-hidden />
             </Link>
@@ -87,7 +87,7 @@ export function Navbar() {
       <div
         id="menu-mobile"
         hidden={!open}
-        className="border-b border-line bg-paper/95 backdrop-blur-xl lg:hidden"
+        className="border-b border-line bg-paper lg:hidden"
       >
         <ul className="container-page flex flex-col gap-1 py-4">
           {links.map((link) => (

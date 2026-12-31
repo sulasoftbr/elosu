@@ -7,22 +7,19 @@ const stats = [
 
 export function Stats() {
   return (
-    <section aria-label="Números do Elosu" className="container-page mb-16 md:mb-20">
-      <div className="card grid gap-px overflow-hidden bg-line shadow-soft sm:grid-cols-2 lg:grid-cols-4">
+    <section aria-label="Números do Elosu" className="container-page">
+      <dl className="grid grid-cols-2 gap-x-6 gap-y-8 border-t border-line py-10 md:py-12 lg:grid-cols-4">
         {stats.map((stat) => (
-          <div
-            key={stat.label}
-            className="bg-paper px-6 py-8 transition-colors hover:bg-surface sm:px-8 sm:py-10"
-          >
-            <p className="text-4xl font-extrabold tracking-[-0.04em] text-ink sm:text-[2.75rem]">
-              {stat.value}
-            </p>
-            <p className="mt-2 text-sm leading-snug font-semibold text-foreground-soft">
+          <div key={stat.label} className="flex flex-col-reverse justify-end">
+            <dt className="mt-2 max-w-[15rem] text-[15px] leading-snug text-foreground-soft">
               {stat.label}
-            </p>
+            </dt>
+            <dd className="font-display text-4xl leading-none font-bold tracking-[-0.02em] sm:text-5xl">
+              {stat.value}
+            </dd>
           </div>
         ))}
-      </div>
+      </dl>
     </section>
   );
 }

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Building2, Check } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 
 const benefits = [
   "Curadoria de currículos feita pela equipe ELOSU",
@@ -16,52 +16,60 @@ const pilot = [
   "Publicação ilimitada de vagas durante o piloto",
 ];
 
-function Lista({ itens }: { itens: string[] }) {
-  return (
-    <ul className="mt-8 grid gap-3.5">
-      {itens.map((item) => (
-        <li key={item} className="flex items-start gap-3">
-          <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-esg-soft text-esg-text">
-            <Check className="size-3.5" strokeWidth={3} aria-hidden />
-          </span>
-          <span className="text-[15px] leading-snug font-semibold">{item}</span>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
 export function Companies() {
   return (
-    <section id="empresas" className="scroll-mt-24 py-20 md:py-28">
+    <section
+      id="empresas"
+      className="scroll-mt-20 bg-mata py-20 text-paper md:py-28"
+    >
       <div className="container-page grid items-start gap-14 lg:grid-cols-2 lg:gap-20">
         <div>
-          <p className="eyebrow">
-            <Building2 className="size-4 text-esg-strong" aria-hidden />
-            Para empresas com agenda ESG real
-          </p>
-          <h2 className="mt-5 text-3xl leading-[1.1] font-extrabold tracking-[-0.03em] text-balance sm:text-4xl lg:text-[2.6rem]">
+          <p className="eyebrow !text-ipe">Para empresas com agenda ESG real</p>
+          <h2 className="titulo mt-3 text-4xl sm:text-5xl">
             Para empresas que querem resultado, não só relatório.
           </h2>
-          <p className="mt-5 max-w-xl text-lg leading-relaxed text-foreground-soft">
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-paper/80">
             Acesse talentos plurais, reduza turnover e gere indicadores ESG reais
             com curadoria e acompanhamento humano.
           </p>
-          <Lista itens={benefits} />
+          <ul className="mt-10 border-t border-paper/20">
+            {benefits.map((item) => (
+              <li
+                key={item}
+                className="border-b border-paper/20 py-4 text-[17px] leading-snug font-medium"
+              >
+                {item}
+              </li>
+            ))}
+          </ul>
         </div>
 
-        <div id="plano" className="card scroll-mt-28 p-7 shadow-lift sm:p-8">
-          <h3 className="text-2xl font-extrabold tracking-[-0.02em]">
+        <div
+          id="plano"
+          className="scroll-mt-24 rounded-[2.5rem] bg-paper p-7 text-ink sm:p-10"
+        >
+          <h3 className="titulo text-3xl sm:text-4xl">
             Piloto gratuito para empresas pioneiras
           </h3>
-          <p className="mt-4 text-[15px] leading-relaxed text-foreground-soft">
+          <p className="mt-4 leading-relaxed text-foreground-soft">
             Convidamos empresas a participar do piloto sem custo por tempo
             limitado. Em troca, pedimos feedback real e a possibilidade de
             contratação da consultoria em mediação intercultural ao final do
             período.
           </p>
-          <Lista itens={pilot} />
-          <p className="mt-6 text-xs font-semibold text-foreground-soft">
+          <ul className="mt-7 grid gap-3.5">
+            {pilot.map((item) => (
+              <li key={item} className="flex items-start gap-3 leading-snug font-medium">
+                <Check
+                  className="mt-0.5 size-5 shrink-0 text-esg-strong"
+                  strokeWidth={3}
+                  aria-hidden
+                />
+                {item}
+              </li>
+            ))}
+          </ul>
+          <p className="mt-6 text-sm text-foreground-soft">
             Sem cartão de crédito · Onboarding assistido · Cancela quando quiser
           </p>
           <div className="mt-6 grid gap-3">

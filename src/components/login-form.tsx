@@ -5,10 +5,7 @@ import type { FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { LogIn } from "lucide-react";
 
-const inputClass =
-  "w-full rounded-xl border border-line bg-paper px-4 py-3 text-sm text-ink placeholder:text-foreground-soft/60 transition-colors focus:border-esg-strong focus:outline-none";
-
-const labelClass = "block text-sm font-semibold text-ink";
+const labelClass = "block text-[15px] font-semibold text-ink";
 
 export function LoginForm() {
   const router = useRouter();
@@ -50,23 +47,27 @@ export function LoginForm() {
 
   return (
     <form onSubmit={handleSubmit} className="grid gap-5">
-      <div>
-        <label htmlFor="tipo" className={labelClass}>
-          Tipo de conta
-        </label>
-        <select
-          id="tipo"
-          name="tipo"
-          value={tipo}
-          onChange={(event) =>
-            setTipo(event.target.value as "migrante" | "empresa")
-          }
-          className={`mt-2 ${inputClass}`}
-        >
-          <option value="migrante">Talento</option>
-          <option value="empresa">Empresa</option>
-        </select>
-      </div>
+      <fieldset>
+        <legend className={labelClass}>Tipo de conta</legend>
+        <div className="mt-2 grid grid-cols-2 gap-2">
+          {(["migrante", "empresa"] as const).map((opcao) => (
+            <label
+              key={opcao}
+              className="flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-full border-[1.5px] border-line-strong font-semibold transition-colors has-checked:border-ink has-checked:bg-ipe-soft"
+            >
+              <input
+                type="radio"
+                name="tipo"
+                value={opcao}
+                checked={tipo === opcao}
+                onChange={() => setTipo(opcao)}
+                className="accent-ink"
+              />
+              {opcao === "migrante" ? "Talento" : "Empresa"}
+            </label>
+          ))}
+        </div>
+      </fieldset>
 
       <div>
         <label htmlFor="email" className={labelClass}>
@@ -79,7 +80,7 @@ export function LoginForm() {
           required
           autoComplete="email"
           placeholder="voce@email.com"
-          className={`mt-2 ${inputClass}`}
+          className="campo"
         />
       </div>
 
@@ -94,14 +95,14 @@ export function LoginForm() {
           required
           autoComplete="current-password"
           placeholder="Sua senha"
-          className={`mt-2 ${inputClass}`}
+          className="campo"
         />
       </div>
 
       {erro && (
         <p
           role="alert"
-          className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700"
+          className="rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-[15px] font-semibold text-red-700"
         >
           {erro}
         </p>

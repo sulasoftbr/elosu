@@ -36,10 +36,9 @@ const EXPERIENCIA = [
   "Mais de 5 anos",
 ] as const;
 
-const inputClass =
-  "w-full rounded-xl border border-line bg-paper px-4 py-3 text-sm text-ink placeholder:text-foreground-soft/60 transition-colors focus:border-esg-strong focus:outline-none";
+const labelClass = "block text-[15px] font-semibold text-ink";
 
-const labelClass = "block text-sm font-semibold text-ink";
+const legendClass = "mb-5 font-display text-2xl font-bold";
 
 export function MigrantForm() {
   const router = useRouter();
@@ -100,8 +99,9 @@ export function MigrantForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="grid gap-6" noValidate={false}>
+    <form onSubmit={handleSubmit} className="grid gap-10" noValidate={false}>
       <fieldset className="grid gap-6 sm:grid-cols-2">
+        <legend className={legendClass}>Sobre você</legend>
         <div className="sm:col-span-2">
           <label htmlFor="nome" className={labelClass}>
             Nome completo <span className="text-esg-strong">*</span>
@@ -113,40 +113,11 @@ export function MigrantForm() {
             required
             autoComplete="name"
             placeholder="Ex.: Maria Fernanda López"
-            className={`mt-2 ${inputClass}`}
+            className="campo"
           />
         </div>
 
-        <div>
-          <label htmlFor="email" className={labelClass}>
-            E-mail <span className="text-esg-strong">*</span>
-          </label>
-          <input
-            id="email"
-            name="email"
-            type="email"
-            required
-            autoComplete="email"
-            placeholder="voce@email.com"
-            className={`mt-2 ${inputClass}`}
-          />
-        </div>
 
-        <div className="sm:col-span-2">
-          <label htmlFor="senha" className={labelClass}>
-            Senha de acesso <span className="text-esg-strong">*</span>
-          </label>
-          <input
-            id="senha"
-            name="senha"
-            type="password"
-            required
-            minLength={6}
-            autoComplete="new-password"
-            placeholder="Mínimo de 6 caracteres"
-            className={`mt-2 ${inputClass}`}
-          />
-        </div>
 
         <div>
           <label htmlFor="telefone" className={labelClass}>
@@ -159,7 +130,7 @@ export function MigrantForm() {
             required
             autoComplete="tel"
             placeholder="(51) 90000-0000"
-            className={`mt-2 ${inputClass}`}
+            className="campo"
           />
         </div>
 
@@ -173,7 +144,7 @@ export function MigrantForm() {
             type="text"
             required
             placeholder="Ex.: Venezuela, Haiti, Angola…"
-            className={`mt-2 ${inputClass}`}
+            className="campo"
           />
         </div>
 
@@ -188,12 +159,47 @@ export function MigrantForm() {
             required
             autoComplete="address-level2"
             placeholder="Ex.: Porto Alegre — RS"
-            className={`mt-2 ${inputClass}`}
+            className="campo"
+          />
+        </div>
+      </fieldset>
+
+      <fieldset className="grid gap-6 sm:grid-cols-2">
+        <legend className={legendClass}>Seu acesso</legend>
+        <div>
+          <label htmlFor="email" className={labelClass}>
+            E-mail <span className="text-esg-strong">*</span>
+          </label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            required
+            autoComplete="email"
+            placeholder="voce@email.com"
+            className="campo"
+          />
+        </div>
+
+        <div>
+          <label htmlFor="senha" className={labelClass}>
+            Senha de acesso <span className="text-esg-strong">*</span>
+          </label>
+          <input
+            id="senha"
+            name="senha"
+            type="password"
+            required
+            minLength={6}
+            autoComplete="new-password"
+            placeholder="Mínimo de 6 caracteres"
+            className="campo"
           />
         </div>
       </fieldset>
 
       <fieldset className="grid gap-6">
+        <legend className={legendClass}>Idiomas e experiência</legend>
         <div>
           <span className={labelClass}>
             Idiomas que você fala <span className="text-esg-strong">*</span>
@@ -202,7 +208,7 @@ export function MigrantForm() {
             {IDIOMAS.map((idioma) => (
               <label
                 key={idioma}
-                className="flex cursor-pointer items-center gap-2 rounded-full border border-line bg-paper px-4 py-2 text-sm font-semibold transition-colors has-checked:border-esg-strong has-checked:bg-esg-mist"
+                className="flex cursor-pointer items-center gap-2 rounded-full min-h-11 border-[1.5px] border-line-strong px-4 py-2 text-[15px] font-medium transition-colors has-checked:border-ink has-checked:bg-ipe-soft"
               >
                 <input
                   type="checkbox"
@@ -226,7 +232,7 @@ export function MigrantForm() {
               name="area"
               required
               defaultValue=""
-              className={`mt-2 ${inputClass}`}
+              className="campo"
             >
               <option value="" disabled>
                 Selecione uma área
@@ -248,7 +254,7 @@ export function MigrantForm() {
               name="experiencia"
               required
               defaultValue=""
-              className={`mt-2 ${inputClass}`}
+              className="campo"
             >
               <option value="" disabled>
                 Selecione
@@ -264,17 +270,17 @@ export function MigrantForm() {
       </fieldset>
 
       <fieldset className="grid gap-6">
+        <legend className={legendClass}>Currículo e apresentação</legend>
         <div>
           <label htmlFor="curriculo" className={labelClass}>
             Currículo (opcional)
           </label>
           <label
             htmlFor="curriculo"
-            className="mt-2 flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-line-strong bg-surface px-4 py-6 text-sm font-semibold text-foreground-soft transition-colors hover:border-esg-strong hover:bg-esg-soft"
+            className="mt-2 flex cursor-pointer items-center justify-center gap-2 rounded-xl border-[1.5px] border-dashed border-line-strong bg-surface px-4 py-6 text-[15px] font-semibold transition-colors hover:border-ink has-focus-visible:outline-3 has-focus-visible:outline-esg-strong"
           >
             <Upload className="size-4" aria-hidden />
-            {fileName ? fileName : "Enviar currículo (PDF ou DOC)"}
-          </label>
+            {fileName ? fileName : "Enviar currículo (PDF ou DOC, até 4 MB)"}
           <input
             id="curriculo"
             name="curriculo"
@@ -283,6 +289,7 @@ export function MigrantForm() {
             onChange={handleFile}
             className="sr-only"
           />
+          </label>
         </div>
 
         <div>
@@ -294,7 +301,7 @@ export function MigrantForm() {
             name="mensagem"
             rows={4}
             placeholder="Sua experiência, o que você procura e qualquer informação que ache importante."
-            className={`mt-2 resize-y ${inputClass}`}
+            className="campo resize-y"
           />
         </div>
       </fieldset>
@@ -305,11 +312,11 @@ export function MigrantForm() {
           name="consentimento"
           type="checkbox"
           required
-          className="mt-1 size-4 shrink-0 accent-esg-strong"
+          className="mt-0.5 size-5 shrink-0 accent-esg-strong"
         />
         <label
           htmlFor="consentimento"
-          className="text-sm leading-relaxed text-foreground-soft"
+          className="text-[15px] leading-relaxed text-foreground-soft"
         >
           Autorizo o Elosu a usar meus dados para me conectar a oportunidades
           de trabalho, conforme a LGPD.{" "}
@@ -320,7 +327,7 @@ export function MigrantForm() {
       {erro && (
         <p
           role="alert"
-          className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700"
+          className="rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-[15px] font-semibold text-red-700"
         >
           {erro}
         </p>

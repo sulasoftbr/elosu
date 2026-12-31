@@ -47,10 +47,10 @@ function Campo({
         {icone}
       </span>
       <div>
-        <p className="text-xs font-semibold uppercase tracking-wide text-foreground-soft/80">
+        <p className="text-sm text-foreground-soft">
           {rotulo}
         </p>
-        <p className="mt-0.5 text-sm font-semibold text-ink">{valor}</p>
+        <p className="mt-0.5 font-semibold text-ink">{valor}</p>
       </div>
     </div>
   );
@@ -108,7 +108,7 @@ export default function PainelPage() {
           <Link href="/" aria-label="Elosu — início">
             <Logo />
           </Link>
-          <button onClick={sair} className="btn btn-secondary !py-2.5 !text-sm">
+          <button onClick={sair} className="btn btn-secondary !min-h-11 !px-5 !py-2 !text-[15px]">
             <LogOut className="size-4" aria-hidden />
             Sair
           </button>
@@ -117,14 +117,14 @@ export default function PainelPage() {
 
       <main className="container-page flex-1 py-12">
         <div className="mx-auto max-w-3xl">
-          <section className="card overflow-hidden shadow-lift">
-            <div className="bg-gradient-to-br from-esg-soft via-paper to-paper p-8 sm:p-10">
+          <section className="card overflow-hidden">
+            <div className={`p-8 sm:p-10 ${ehEmpresa ? "bg-mata text-paper" : "bg-ipe"}`}>
               <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
-                <span className="grid size-20 shrink-0 place-items-center rounded-2xl bg-ink text-2xl font-extrabold text-esg">
+                <span className="grid size-20 shrink-0 place-items-center rounded-full bg-paper font-display text-3xl font-bold text-ink">
                   {inicial || (ehEmpresa ? "E" : "M")}
                 </span>
                 <div className="min-w-0">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-esg-mist px-3 py-1 text-xs font-extrabold text-esg-text">
+                  <span className="inline-flex items-center gap-1.5 text-[15px] font-semibold">
                     {ehEmpresa ? (
                       <Building2 className="size-3.5" aria-hidden />
                     ) : (
@@ -132,10 +132,10 @@ export default function PainelPage() {
                     )}
                     {ehEmpresa ? "Empresa" : "Talento"}
                   </span>
-                  <h1 className="mt-2 text-2xl font-extrabold tracking-[-0.03em] sm:text-3xl">
+                  <h1 className="titulo mt-1 text-3xl break-words sm:text-4xl">
                     {usuario.nome}
                   </h1>
-                  <p className="mt-1 text-sm text-foreground-soft">
+                  <p className="mt-1 break-words">
                     {usuario.email}
                   </p>
                 </div>
@@ -143,7 +143,7 @@ export default function PainelPage() {
             </div>
 
             <div className="border-t border-line p-8 sm:p-10">
-              <h2 className="text-sm font-bold uppercase tracking-[0.12em] text-foreground-soft">
+              <h2 className="font-display text-2xl font-bold">
                 Dados do perfil
               </h2>
 
@@ -212,7 +212,7 @@ export default function PainelPage() {
 
               {!ehEmpresa && usuario.idiomas && usuario.idiomas.length > 0 && (
                 <div className="mt-6">
-                  <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-foreground-soft/80">
+                  <p className="flex items-center gap-2 text-sm text-foreground-soft">
                     <Languages className="size-4" aria-hidden />
                     Idiomas
                   </p>
@@ -220,7 +220,7 @@ export default function PainelPage() {
                     {usuario.idiomas.map((idioma) => (
                       <span
                         key={idioma}
-                        className="rounded-full bg-esg-soft px-3 py-1 text-xs font-bold text-esg-text"
+                        className="rounded-full bg-ipe-soft px-3 py-1 text-sm font-semibold"
                       >
                         {idioma}
                       </span>
@@ -231,7 +231,7 @@ export default function PainelPage() {
 
               {!ehEmpresa && usuario.mensagem && (
                 <div className="mt-6">
-                  <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-foreground-soft/80">
+                  <p className="flex items-center gap-2 text-sm text-foreground-soft">
                     <MessageSquare className="size-4" aria-hidden />
                     Sobre você
                   </p>
@@ -243,7 +243,7 @@ export default function PainelPage() {
 
               {!ehEmpresa && usuario.curriculo && (
                 <div className="mt-6">
-                  <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-foreground-soft/80">
+                  <p className="flex items-center gap-2 text-sm text-foreground-soft">
                     <FileText className="size-4" aria-hidden />
                     Currículo
                   </p>
@@ -254,7 +254,7 @@ export default function PainelPage() {
               )}
 
               {!ehEmpresa && usuario.consentimento && (
-                <p className="mt-6 flex items-center gap-2 text-xs font-semibold text-esg-text">
+                <p className="mt-6 flex items-center gap-2 text-sm font-semibold text-esg-text">
                   <ShieldCheck className="size-4" aria-hidden />
                   Consentimento LGPD registrado
                 </p>
