@@ -15,6 +15,24 @@ if (!url || !serviceKey) {
 
 const supabase: SupabaseClient = createClient(url, serviceKey);
 
+// Sube el currículum al bucket privado y devuelve su ruta.
+export async function subirCurriculo(arquivo: File): Promise<string> {
+  const nome = arquivo.name
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "")
+    .replace(/[^\w.-]+/g, "_");
+  const caminho = `${crypto.randomUUID()}/${nome}`;
+  const { error } = await supabase.storage
+    .from("curriculos")
+    .upload(caminho, arquivo, { contentType: arquivo.type });
+  if (error) throw error;
+  return caminho;
+}
+
+export async function borrarCurriculo(caminho: string): Promise<void> {
+  await supabase.storage.from("curriculos").remove([caminho]);
+}
+
 export type NovoMigrante = {
   nome: string;
   email: string;
@@ -78,7 +96,7 @@ export async function criarEmpresa(e: NovaEmpresa): Promise<PerfilUsuario> {
     .from("empresas")
     .insert({
       nome: e.nome.trim(),
-      cnpj: e.cnpj?.trim() ?? null,
+      cnpj: e.cnpj?.trim() || null,
       email: e.email.trim().toLowerCase(),
       senha: hashSenha(e.senha),
       responsavel: e.responsavel.trim(),

@@ -1,4 +1,9 @@
-import { criarEmpresa, criarMigrante } from "@/lib/db";
+import {
+  borrarCurriculo,
+  criarEmpresa,
+  criarMigrante,
+  subirCurriculo,
+} from "@/lib/db";
 
 const CAMPOS_OBRIGATORIOS = {
   migrante: [
@@ -15,11 +20,27 @@ const CAMPOS_OBRIGATORIOS = {
 } as const;
 
 export async function POST(request: Request) {
+  // JSON, o multipart con los datos en "dados" y el currículum en "curriculo".
   let body: unknown;
+  let arquivo: File | null = null;
   try {
-    body = await request.json();
+    if (request.headers.get("content-type")?.startsWith("multipart/form-data")) {
+      const form = await request.formData();
+      body = JSON.parse(String(form.get("dados")));
+      const campo = form.get("curriculo");
+      if (campo instanceof File && campo.size > 0) arquivo = campo;
+    } else {
+      body = await request.json();
+    }
   } catch {
-    return Response.json({ erro: "Corpo JSON inválido." }, { status: 400 });
+    return Response.json({ erro: "Corpo da requisição inválido." }, { status: 400 });
+  }
+
+  if (arquivo && (arquivo.size > 4 * 1024 * 1024 || !/\.(pdf|docx?)$/i.test(arquivo.name))) {
+    return Response.json(
+      { erro: "O currículo deve ser PDF ou DOC de até 4 MB." },
+      { status: 400 }
+    );
   }
 
   const dados = (body ?? {}) as Record<string, unknown>;
@@ -48,6 +69,7 @@ export async function POST(request: Request) {
     );
   }
 
+  let curriculo: string | null = null;
   try {
     if (tipo === "migrante") {
       if (dados.consentimento !== true) {
@@ -65,6 +87,7 @@ export async function POST(request: Request) {
           { status: 400 }
         );
       }
+      if (arquivo) curriculo = await subirCurriculo(arquivo);
       const usuario = await criarMigrante({
         nome: dados.nome as string,
         email: dados.email as string,
@@ -75,7 +98,7 @@ export async function POST(request: Request) {
         idiomas: dados.idiomas as string[],
         area: dados.area as string,
         experiencia: dados.experiencia as string,
-        curriculo: (dados.curriculo as string | null) ?? null,
+        curriculo,
         mensagem: (dados.mensagem as string | null) ?? null,
         consentimento: true,
       });
@@ -93,6 +116,7 @@ export async function POST(request: Request) {
     });
     return Response.json({ ok: true, usuario }, { status: 201 });
   } catch (erro) {
+    if (curriculo) await borrarCurriculo(curriculo);
     const supabaseError = erro as { code?: string; message?: string };
     if (supabaseError?.code === "23505") {
       return Response.json(

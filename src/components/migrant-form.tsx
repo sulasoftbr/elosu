@@ -56,25 +56,29 @@ export function MigrantForm() {
     const form = new FormData(event.currentTarget);
     setErro(null);
     setEnviando(true);
+    const corpo = new FormData();
+    corpo.set("curriculo", form.get("curriculo") as File);
+    corpo.set(
+      "dados",
+      JSON.stringify({
+        tipo: "migrante",
+        nome: form.get("nome"),
+        email: form.get("email"),
+        telefone: form.get("telefone"),
+        nacionalidade: form.get("nacionalidade"),
+        cidade: form.get("cidade"),
+        idiomas: form.getAll("idiomas"),
+        area: form.get("area"),
+        experiencia: form.get("experiencia"),
+        senha: form.get("senha"),
+        mensagem: form.get("mensagem"),
+        consentimento: form.get("consentimento") === "on",
+      })
+    );
     try {
       const resposta = await fetch("/api/cadastro", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          tipo: "migrante",
-          nome: form.get("nome"),
-          email: form.get("email"),
-          telefone: form.get("telefone"),
-          nacionalidade: form.get("nacionalidade"),
-          cidade: form.get("cidade"),
-          idiomas: form.getAll("idiomas"),
-          area: form.get("area"),
-          experiencia: form.get("experiencia"),
-          senha: form.get("senha"),
-          curriculo: fileName,
-          mensagem: form.get("mensagem"),
-          consentimento: form.get("consentimento") === "on",
-        }),
+        body: corpo,
       });
       const dados = (await resposta.json().catch(() => null)) as {
         erro?: string;

@@ -248,7 +248,7 @@ export default function PainelPage() {
                     Currículo
                   </p>
                   <p className="mt-2 text-sm font-semibold text-ink">
-                    {usuario.curriculo}
+                    {usuario.curriculo.split("/").pop()}
                   </p>
                 </div>
               )}
