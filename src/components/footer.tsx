@@ -30,7 +30,7 @@ const columns = [
 
 export function Footer() {
   return (
-    <footer className="bg-surface">
+    <footer>
       <div className="container-page py-14 md:py-16">
         <div className="grid gap-10 md:grid-cols-[1.4fr_repeat(3,0.8fr)] md:gap-8">
           <div className="max-w-sm">
@@ -56,7 +56,7 @@ export function Footer() {
                   <li key={link.label}>
                     <Link
                       href={link.href}
-                      className="inline-block py-0.5 font-medium transition-colors hover:text-esg-text hover:underline"
+                      className="inline-block py-0.5 transition-colors duration-300 hover:text-foreground-soft"
                     >
                       {link.label}
                     </Link>
@@ -72,15 +72,15 @@ export function Footer() {
             Parceiros institucionais
           </p>
           {/* shortcut: nome em texto; trocar pelo logo quando o arquivo chegar */}
-          <p className="font-display text-lg font-bold">Casa do Migrante</p>
+          <p className="text-lg font-medium">Casa do Migrante</p>
         </div>
 
         <div className="mt-6 flex flex-col gap-3 border-t border-line pt-6 text-sm sm:flex-row sm:items-center sm:justify-between">
           <p className="text-foreground-soft">
-            © 2026 Elosu · Porto Alegre, RS — Brasil
+            © 2026 Elosu. Porto Alegre, RS, Brasil
           </p>
           <p className="text-foreground-soft">
-            Tecnologia · Consultoria · Indicadores ESG
+            Tecnologia, consultoria e indicadores ESG
           </p>
         </div>
       </div>

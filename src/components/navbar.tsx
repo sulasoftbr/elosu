@@ -2,11 +2,10 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { Logo } from "./logo";
 
 const links = [
-  { label: "Início", href: "/#inicio" },
   { label: "Como funciona", href: "/#como-funciona" },
   { label: "Sou Empresa", href: "/#empresas" },
   { label: "Piloto gratuito", href: "/#plano" },
@@ -46,7 +45,7 @@ export function Navbar() {
               <li key={link.href}>
                 <a
                   href={link.href}
-                  className="rounded-full px-3.5 py-2 text-[15px] font-medium text-foreground-soft transition-colors hover:bg-surface hover:text-ink"
+                  className="rounded-full px-3.5 py-2 text-foreground-soft transition-colors duration-300 hover:text-ink"
                 >
                   {link.label}
                 </a>
@@ -57,13 +56,12 @@ export function Navbar() {
           <div className="hidden items-center gap-2 lg:flex">
             <Link
               href="/entrar"
-              className="rounded-full px-4 py-2.5 text-[15px] font-semibold text-ink transition-colors hover:bg-surface"
+              className="rounded-full px-4 py-2.5 text-foreground-soft transition-colors duration-300 hover:text-ink"
             >
               Entrar
             </Link>
-            <Link href="/cadastro" className="btn btn-primary !min-h-11 !px-5 !py-2 !text-[15px]">
+            <Link href="/cadastro" className="btn btn-primary !min-h-11 !px-5 !py-2 ">
               Cadastrar
-              <ArrowRight className="size-4" aria-hidden />
             </Link>
           </div>
 
@@ -95,7 +93,7 @@ export function Navbar() {
               <a
                 href={link.href}
                 onClick={() => setOpen(false)}
-                className="block rounded-xl px-3 py-3 text-base font-semibold text-ink transition-colors hover:bg-surface"
+                className="block rounded-xl px-3 py-3 text-2xl tracking-[-0.02em] text-ink transition-colors hover:bg-surface"
               >
                 {link.label}
               </a>
@@ -115,7 +113,6 @@ export function Navbar() {
               className="btn btn-primary w-full"
             >
               Cadastrar gratuitamente
-              <ArrowRight className="size-4" aria-hidden />
             </Link>
           </li>
         </ul>

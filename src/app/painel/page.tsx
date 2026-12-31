@@ -50,7 +50,7 @@ function Campo({
         <p className="text-sm text-foreground-soft">
           {rotulo}
         </p>
-        <p className="mt-0.5 font-semibold text-ink">{valor}</p>
+        <p className="mt-0.5 font-medium text-ink">{valor}</p>
       </div>
     </div>
   );
@@ -92,7 +92,7 @@ export default function PainelPage() {
   if (!carregado || !usuario) {
     return (
       <main className="grid flex-1 place-items-center px-5 py-28">
-        <p className="text-sm font-semibold text-foreground-soft">Carregando…</p>
+        <p className="text-sm font-medium text-foreground-soft">Carregando…</p>
       </main>
     );
   }
@@ -117,14 +117,14 @@ export default function PainelPage() {
 
       <main className="container-page flex-1 py-12">
         <div className="mx-auto max-w-3xl">
-          <section className="card overflow-hidden">
+          <section className="overflow-hidden rounded-[2rem] border border-line">
             <div className={`p-8 sm:p-10 ${ehEmpresa ? "bg-mata text-paper" : "bg-ipe"}`}>
               <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
-                <span className="grid size-20 shrink-0 place-items-center rounded-full bg-paper font-display text-3xl font-bold text-ink">
+                <span className="grid size-20 shrink-0 place-items-center rounded-full bg-paper text-3xl font-medium text-ink">
                   {inicial || (ehEmpresa ? "E" : "M")}
                 </span>
                 <div className="min-w-0">
-                  <span className="inline-flex items-center gap-1.5 text-[15px] font-semibold">
+                  <span className="inline-flex items-center gap-1.5 text-[15px] font-medium">
                     {ehEmpresa ? (
                       <Building2 className="size-3.5" aria-hidden />
                     ) : (
@@ -143,7 +143,7 @@ export default function PainelPage() {
             </div>
 
             <div className="border-t border-line p-8 sm:p-10">
-              <h2 className="font-display text-2xl font-bold">
+              <h2 className="text-2xl font-medium tracking-[-0.02em]">
                 Dados do perfil
               </h2>
 
@@ -220,7 +220,7 @@ export default function PainelPage() {
                     {usuario.idiomas.map((idioma) => (
                       <span
                         key={idioma}
-                        className="rounded-full bg-ipe-soft px-3 py-1 text-sm font-semibold"
+                        className="rounded-full bg-ipe-soft px-3 py-1 text-sm font-medium"
                       >
                         {idioma}
                       </span>
@@ -247,14 +247,14 @@ export default function PainelPage() {
                     <FileText className="size-4" aria-hidden />
                     Currículo
                   </p>
-                  <p className="mt-2 text-sm font-semibold text-ink">
+                  <p className="mt-2 text-sm font-medium text-ink">
                     {usuario.curriculo.split("/").pop()}
                   </p>
                 </div>
               )}
 
               {!ehEmpresa && usuario.consentimento && (
-                <p className="mt-6 flex items-center gap-2 text-sm font-semibold text-esg-text">
+                <p className="mt-6 flex items-center gap-2 text-sm font-medium text-esg-text">
                   <ShieldCheck className="size-4" aria-hidden />
                   Consentimento LGPD registrado
                 </p>

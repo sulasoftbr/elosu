@@ -1,15 +1,9 @@
 import type { Metadata } from "next";
-import { Figtree, Gabarito } from "next/font/google";
+import { Radio_Canada_Big } from "next/font/google";
 import "./globals.css";
 
-const figtree = Figtree({
-  variable: "--font-figtree",
-  subsets: ["latin", "latin-ext"],
-  display: "swap",
-});
-
-const gabarito = Gabarito({
-  variable: "--font-gabarito",
+const radio = Radio_Canada_Big({
+  variable: "--font-radio",
   subsets: ["latin", "latin-ext"],
   display: "swap",
 });
@@ -50,7 +44,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="pt-BR"
       data-scroll-behavior="smooth"
-      className={`${figtree.variable} ${gabarito.variable} h-full antialiased`}
+      className={`${radio.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-paper text-ink">
         {children}

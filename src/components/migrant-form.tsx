@@ -3,7 +3,7 @@
 import { useState } from "react";
 import type { ChangeEvent, FormEvent } from "react";
 import { useRouter } from "next/navigation";
-import { Send, Upload } from "lucide-react";
+import { Upload } from "lucide-react";
 import type { PerfilUsuario } from "@/lib/perfil";
 
 const IDIOMAS = [
@@ -36,9 +36,9 @@ const EXPERIENCIA = [
   "Mais de 5 anos",
 ] as const;
 
-const labelClass = "block text-[15px] font-semibold text-ink";
+const labelClass = "block text-[15px] font-medium text-ink";
 
-const legendClass = "mb-5 font-display text-2xl font-bold";
+const legendClass = "mb-5 text-2xl font-medium tracking-[-0.02em]";
 
 export function MigrantForm() {
   const router = useRouter();
@@ -208,7 +208,7 @@ export function MigrantForm() {
             {IDIOMAS.map((idioma) => (
               <label
                 key={idioma}
-                className="flex cursor-pointer items-center gap-2 rounded-full min-h-11 border-[1.5px] border-line-strong px-4 py-2 text-[15px] font-medium transition-colors has-checked:border-ink has-checked:bg-ipe-soft"
+                className="flex cursor-pointer items-center gap-2 rounded-full min-h-11 border border-line-strong px-4 py-2 text-[15px] font-medium transition-colors has-checked:border-ink has-checked:bg-ipe-soft"
               >
                 <input
                   type="checkbox"
@@ -277,7 +277,7 @@ export function MigrantForm() {
           </label>
           <label
             htmlFor="curriculo"
-            className="mt-2 flex cursor-pointer items-center justify-center gap-2 rounded-xl border-[1.5px] border-dashed border-line-strong bg-surface px-4 py-6 text-[15px] font-semibold transition-colors hover:border-ink has-focus-visible:outline-3 has-focus-visible:outline-esg-strong"
+            className="mt-2 flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-line-strong bg-surface px-4 py-6 text-[15px] font-medium transition-colors hover:border-ink has-focus-visible:outline-3 has-focus-visible:outline-esg-strong"
           >
             <Upload className="size-4" aria-hidden />
             {fileName ? fileName : "Enviar currículo (PDF ou DOC, até 4 MB)"}
@@ -327,7 +327,7 @@ export function MigrantForm() {
       {erro && (
         <p
           role="alert"
-          className="rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-[15px] font-semibold text-red-700"
+          className="rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-[15px] font-medium text-red-700"
         >
           {erro}
         </p>
@@ -338,7 +338,6 @@ export function MigrantForm() {
         disabled={enviando}
         className="btn btn-primary w-full sm:w-auto disabled:opacity-60"
       >
-        <Send className="size-4" aria-hidden />
         {enviando ? "Enviando…" : "Enviar cadastro"}
       </button>
     </form>

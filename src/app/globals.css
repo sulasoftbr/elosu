@@ -3,47 +3,24 @@
 /* Dos eslabones: ipê (amarelo) = talentos, mata (verde) = empresas. */
 @theme {
   --color-paper: #ffffff;
-  --color-ink: #10241b;
-  --color-ink-soft: #1c3a2c;
-  --color-surface: #eff4ee;
-  --color-surface-2: #dfe9df;
-  --color-line: #d6e1d7;
-  --color-line-strong: #83988a;
-  --color-foreground-soft: #46594e;
+  --color-ink: #0b3d2c;
+  --color-surface: #f4f6f4;
+  --color-line: #dde5e0;
+  --color-line-strong: #82978d;
+  --color-foreground-soft: #4b675b;
 
-  --color-mata: #0c3b2a;
+  --color-mata: #0b3d2c;
   --color-ipe: #ffc42e;
   --color-ipe-soft: #fff0c2;
 
   --color-esg-strong: #15805a;
   --color-esg-text: #0d5f41;
   --color-esg-soft: #dff0e4;
-
-  --shadow-soft: 0 18px 40px -24px rgb(12 59 42 / 0.35);
-
-  --animate-elo-a: elo-a 0.9s cubic-bezier(0.16, 1, 0.3, 1) backwards;
-  --animate-elo-b: elo-b 0.9s cubic-bezier(0.16, 1, 0.3, 1) backwards;
-
-  /* Se anima left/right y no transform: transform crea un contexto de
-     apilamiento y rompería el cruce de los eslabones. */
-  @keyframes elo-a {
-    from {
-      left: -3.5rem;
-    }
-  }
-
-  @keyframes elo-b {
-    from {
-      right: -3.5rem;
-    }
-  }
 }
 
 @theme inline {
-  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, -apple-system,
+  --font-sans: var(--font-radio), ui-sans-serif, system-ui, -apple-system,
     "Segoe UI", sans-serif;
-  --font-display: var(--font-gabarito), var(--font-figtree), ui-sans-serif,
-    sans-serif;
 }
 
 html {
@@ -79,18 +56,63 @@ body {
   }
 }
 
-@utility eyebrow {
-  font-size: 0.9375rem;
-  font-weight: 600;
-  color: var(--color-esg-text);
+/* Paneles a sangre cuyo texto se alinea con el margen de container-page */
+@utility margem-esq {
+  @media (width >= 40rem) {
+    padding-left: max(2rem, calc((100vw - 78rem) / 2 + 2rem));
+  }
 }
 
 @utility titulo {
-  font-family: var(--font-display);
-  font-weight: 700;
-  line-height: 1.06;
-  letter-spacing: -0.015em;
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
   text-wrap: balance;
+}
+
+@utility link {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+  transition: text-underline-offset 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+
+  &:hover {
+    text-underline-offset: 0.45em;
+  }
+}
+
+/* Franja de color a sangre: se abre con el scroll. Sin soporte, queda abierta. */
+@utility faixa {
+  @supports (animation-timeline: view()) {
+    animation: abrir linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 85%;
+  }
+}
+
+@utility barra {
+  transform-origin: left;
+
+  @supports (animation-timeline: view()) {
+    animation: encher ease-out both;
+    animation-timeline: view();
+    animation-range: entry 20% cover 45%;
+  }
+}
+
+@keyframes abrir {
+  from {
+    clip-path: inset(0 5% round 4rem);
+  }
+  to {
+    clip-path: inset(0 0% round 0rem);
+  }
+}
+
+@keyframes encher {
+  from {
+    transform: scaleX(0);
+  }
 }
 
 @utility btn {
@@ -100,14 +122,15 @@ body {
   gap: 0.5rem;
   min-height: 3rem;
   border-radius: 9999px;
-  font-weight: 600;
+  font-weight: 500;
   font-size: 1rem;
   line-height: 1.2;
   text-align: center;
   padding: 0.75rem 1.5rem;
   transition:
-    background-color 0.2s ease,
-    border-color 0.2s ease;
+    background-color 0.35s ease,
+    border-color 0.35s ease,
+    color 0.35s ease;
 }
 
 @utility btn-primary {
@@ -130,27 +153,12 @@ body {
   }
 }
 
-@utility btn-ipe {
-  background: var(--color-ipe);
-  color: var(--color-ink);
-
-  &:hover {
-    background: #ffd362;
-  }
-}
-
-@utility card {
-  border-radius: 1.75rem;
-  border: 1px solid var(--color-line);
-  background: var(--color-paper);
-}
-
 @utility campo {
   margin-top: 0.5rem;
   width: 100%;
   min-height: 3rem;
   border-radius: 0.875rem;
-  border: 1.5px solid var(--color-line-strong);
+  border: 1px solid var(--color-line-strong);
   background: var(--color-paper);
   padding: 0.6875rem 1rem;
   font-size: 1rem;
@@ -175,8 +183,7 @@ body {
   *,
   *::before,
   *::after {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
+    animation: none !important;
     transition-duration: 0.001ms !important;
   }
 }

@@ -12,14 +12,14 @@ export const metadata: Metadata = {
 export default function EntrarPage() {
   return (
     <FormPage
-      fundo="bg-surface"
+      fundo="bg-mata text-paper"
       titulo="Entrar no Elosu"
       descricao={
         <>
           Acesse como talento ou empresa. Ainda não tem conta?{" "}
           <Link
             href="/cadastro"
-            className="font-semibold text-esg-text underline underline-offset-4"
+            className="link font-medium"
           >
             Cadastre-se
           </Link>

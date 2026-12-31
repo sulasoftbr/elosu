@@ -3,9 +3,8 @@
 import { useState } from "react";
 import type { FormEvent } from "react";
 import { useRouter } from "next/navigation";
-import { LogIn } from "lucide-react";
 
-const labelClass = "block text-[15px] font-semibold text-ink";
+const labelClass = "block text-[15px] font-medium text-ink";
 
 export function LoginForm() {
   const router = useRouter();
@@ -53,7 +52,7 @@ export function LoginForm() {
           {(["migrante", "empresa"] as const).map((opcao) => (
             <label
               key={opcao}
-              className="flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-full border-[1.5px] border-line-strong font-semibold transition-colors has-checked:border-ink has-checked:bg-ipe-soft"
+              className="flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-full border border-line-strong font-medium transition-colors has-checked:border-ink has-checked:bg-ipe-soft"
             >
               <input
                 type="radio"
@@ -102,7 +101,7 @@ export function LoginForm() {
       {erro && (
         <p
           role="alert"
-          className="rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-[15px] font-semibold text-red-700"
+          className="rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-[15px] font-medium text-red-700"
         >
           {erro}
         </p>
@@ -113,7 +112,6 @@ export function LoginForm() {
         disabled={enviando}
         className="btn btn-primary w-full disabled:opacity-60"
       >
-        <LogIn className="size-4" aria-hidden />
         {enviando ? "Entrando…" : "Entrar"}
       </button>
     </form>

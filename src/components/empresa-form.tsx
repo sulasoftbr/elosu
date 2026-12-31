@@ -3,10 +3,9 @@
 import { useState } from "react";
 import type { FormEvent } from "react";
 import { useRouter } from "next/navigation";
-import { Send } from "lucide-react";
 import type { PerfilUsuario } from "@/lib/perfil";
 
-const labelClass = "block text-[15px] font-semibold text-ink";
+const labelClass = "block text-[15px] font-medium text-ink";
 
 export function EmpresaForm() {
   const router = useRouter();
@@ -163,7 +162,7 @@ export function EmpresaForm() {
       {erro && (
         <p
           role="alert"
-          className="rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-[15px] font-semibold text-red-700"
+          className="rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-[15px] font-medium text-red-700"
         >
           {erro}
         </p>
@@ -174,7 +173,6 @@ export function EmpresaForm() {
         disabled={enviando}
         className="btn btn-primary w-full sm:w-auto disabled:opacity-60"
       >
-        <Send className="size-4" aria-hidden />
         {enviando ? "Enviando…" : "Cadastrar empresa"}
       </button>
     </form>
